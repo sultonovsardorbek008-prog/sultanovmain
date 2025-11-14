@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Shop</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Umumiy stillar va shriftlar */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px; /* Banner uchun joy ochish maqsadida biroz qisqartirildi */
+            color: #2c3e50;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* Musiqa pleyerini yashirish */
+        #background-music {
+            display: none;
+        }
+
+        /* =================================
+           YANGI QO'SHILGAN SLIDER STILLARI
+           ================================= */
+        .slider-container {
+            width: 90%; /* Sahifaning 90% egallasin */
+            max-width: 1200px; /* Maksimal kengligi 1200px */
+            margin: 0 auto 40px auto; /* Markazda va pastdan joy */
+            overflow: hidden; /* Chegaradan chiqqanini yashirish */
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background-color: #fff; /* Yuklanayotganda oq fon */
+        }
+
+        .slider-wrapper {
+            /* 3 ta rasm bo'lsa, 300% */
+            width: 300%; 
+            display: flex;
+            /* Harakatlanish animatsiyasi */
+            animation: slide 15s infinite ease-in-out; 
+        }
+
+        .slide {
+            width: 33.333%; /* 3 ga bo'lganda */
+            flex-shrink: 0; /* Qisqarmasligi uchun */
+        }
+
+        .slide img {
+            width: 100%;
+            height: 350px; /* Banner balandligi */
+            object-fit: cover; /* Sifatli qoplash */
+            display: block; /* Rasm ostidagi bo'sh joyni olib tashlash */
+        }
+
+        /* Slayd animatsiyasi */
+        @keyframes slide {
+            0% { transform: translateX(0%); } /* 1-rasm */
+            30% { transform: translateX(0%); } /* 1-rasmda kutish */
+            33% { transform: translateX(-33.333%); } /* 2-rasmga o'tish */
+            63% { transform: translateX(-33.333%); } /* 2-rasmda kutish */
+            66% { transform: translateX(-66.666%); } /* 3-rasmga o'tish */
+            97% { transform: translateX(-66.666%); } /* 3-rasmda kutish */
+            100% { transform: translateX(0%); } /* Boshiga qaytish */
+        }
+        
+        /* Sichqoncha borganda animatsiyani to'xtatish */
+        .slider-container:hover .slider-wrapper {
+            animation-play-state: paused;
+        }
+
+        /* =================================
+           MAHSULOT KARTALARI (Sizning kodingiz)
+           ================================= */
+        .catalog-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #777;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .buy-button {
+            display: block; 
+            background-color: #28a745;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .buy-button:hover {
+            background-color: #218838;
+            transform: scale(1.03);
+        }
+
+        .buy-button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <audio src="https://www.dropbox.com/scl/fi/smo5mpv23hd2dwg19cps3/shopping-391496.mp3?rlkey=5hhsljxvn3lcu0frzx21fluoc&st=4gvzq2xa&raw=1" autoplay loop id="background-music"></audio>
+
+    <header>
+        <h1>SULTANOV SHOP</h1>
+    </header>
+
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <a href="https://www.youtube.com/@SultanovTVuz" target="_blank" class="slide">
+                <img src="https://dl.dropboxusercontent.com/scl/fi/7kl13q0sj7xni1g5j58ss/file_00000000fd00720a8d7e6dfe17f60ba3.png?rlkey=afkgp2bznfeo1fpu25d1ycer7&dl=1" alt="Banner 1">
+            </a>
+            <a href="https://havola-manzili-2.com" target="_blank" class="slide">
+                <img src="https://via.placeholder.com/1200x350/e74c3c/ffffff?text=Yangi+Mahsulotlar" alt="Banner 2">
+            </a>
+            <a href="https://havola-manzili-3.com" target="_blank" class="slide">
+                <img src="https://via.placeholder.com/1200x350/2ecc71/ffffff?text=Chegirmalar!" alt="Banner 3">
+            </a>
+        </div>
+    </div>
+
+
+    <div class="catalog-container">
+
+        <div class="product-card">
+            <img src="https://www.dropbox.com/scl/fi/za9k5451cxd34xn9dxrry/01.12.2023.jpg?rlkey=eh7e87sw432gk1qnnyvmbcoqq&st=gv3kd2c6&raw=1" alt="Avto ehtiyot qismlar" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Mashinalar uchun extiyot qismlar</h3>
+                <p class="product-description">
+                    Mashina bo'laklari, ehtiyot qismlari va kerakli mahsulotlar.
+                </p>
+                <p class="product-price">Uzbekistan</p>
+                <a href="https://telegram.org" target="_blank" class="buy-button">
+                    KIRISH
+                </a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.dropbox.com/scl/fi/9e2yj2xjivoi55wcu4mcw/file_000000008d8071f4b0f063d2e7ed5865.png?rlkey=6xku0zl8q68alilu1uch66mg5&st=u6ccxczb&dl=1" alt="Sultanov Maxsulotlari" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">SULTANOV SHOP</h3>
+                <p class="product-description">
+                    YouTube SultanovTV maxsulotlari.
+                </p>
+                <p class="product-price">Uzbekistan</p>
+                <a href="https://sultonovsardorbek008-prog.github.io/KATALOGsultanov/" target="_blank" class="buy-button">
+                    KIRISH
+                </a>
+            </div>
+        </div>
+
+        <div class="product-card">
+             <img src="https://www.dropbox.com/scl/fi/yi6dh1qkcm1vq5gun63j8/IMG_20251114_151401_745.jpg?rlkey=m9ayj8ebmq5bryh0n4j81a8wy&st=so01lwjq&dl=1" alt="Oyash parfume" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Oyash parfume</h3>
+                <p class="product-description">
+                    Atirlar
+                </p>
+                <p class="product-price">Uzbekistan</p>
+                <a href="https://google.com" target="_blank" class="buy-button">
+                    KIRISH
+                </a>
+            </div>
+        </div>
+        
+    </div> 
+</body>
+</html>
